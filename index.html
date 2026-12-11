@@ -28,14 +28,16 @@
       rgba(3,1,6,.90) 100%);
   }
   /* 祝福文字 */
-  .greet{
+  .greet-wrap{
     position:fixed;left:0;right:0;bottom:clamp(22px,5.5vh,64px);
     text-align:center;pointer-events:none;
+  }
+  .greet{
     font-size:clamp(17px,2.5vw,34px);
     letter-spacing:.46em;text-indent:.46em;
     color:#ffe6f4;
     opacity:0;transform:translateY(10px);
-    transition:opacity 2.4s ease 1.0s, transform 2.4s ease 1.0s;
+    transition:opacity 2.2s ease, transform 2.2s ease;
     text-shadow:
       0 0 16px rgba(255,120,186,.90),
       0 0 42px rgba(255,72,152,.60),
@@ -43,9 +45,110 @@
       0 0 160px rgba(255,20,120,.20);
   }
   .greet.on{opacity:.95;transform:translateY(0);}
+  .greet-name{
+    margin-top:.9em;
+    font:400 clamp(12px,1.3vw,15px)/1.4 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    letter-spacing:.26em;text-indent:.26em;
+    color:rgba(255,214,236,.78);
+    opacity:0;
+    transition:opacity 1.8s ease;
+    text-shadow:0 0 16px rgba(255,90,170,.6);
+  }
+  .greet-name.on{opacity:1;}
+
+  /* ---------- 入场：取名弹窗 ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:60;
+    display:flex;align-items:center;justify-content:center;
+    background:#000;
+    transition:opacity .45s ease;
+  }
+  #intro.gone{opacity:0;pointer-events:none;}
+  .intro-box{
+    width:min(84vw,342px);
+    padding:26px 24px 22px;border-radius:14px;
+    border:1px solid rgba(255,168,214,.32);
+    background:linear-gradient(160deg, rgba(255,126,186,.13), rgba(26,6,20,.74));
+    box-shadow:0 0 40px rgba(255,90,170,.20), inset 0 0 22px rgba(255,160,215,.05);
+    text-align:center;
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .intro-kicker{
+    font:400 10.5px/1 Georgia,"Times New Roman",serif;
+    letter-spacing:.34em;text-indent:.34em;
+    color:#ffd9ee;
+    text-shadow:0 0 12px rgba(255,120,190,.85);
+  }
+  .intro-title{
+    margin-top:13px;
+    font-size:15px;line-height:1.5;letter-spacing:.10em;
+    color:rgba(255,228,243,.94);
+  }
+  .intro-tip{
+    margin-top:15px;
+    font-size:11.5px;letter-spacing:.18em;
+    color:rgba(255,196,226,.52);
+  }
+  #nameInput{
+    margin-top:9px;width:100%;box-sizing:border-box;
+    padding:10px 12px;border-radius:9px;
+    border:1px solid rgba(255,168,214,.34);
+    background:rgba(255,255,255,.04);
+    color:#fff6fb;
+    font-size:16px;line-height:1.2;
+    text-align:center;letter-spacing:.08em;
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  #nameInput::placeholder{color:rgba(255,196,226,.38);}
+  #nameInput:focus{border-color:rgba(255,180,220,.72);box-shadow:0 0 0 3px rgba(255,120,190,.12);}
+  #nameGo{
+    margin-top:15px;width:100%;
+    padding:11px 0;border:0;border-radius:9px;cursor:pointer;
+    background:linear-gradient(180deg, rgba(255,146,200,.95), rgba(226,86,158,.95));
+    color:#2b0317;
+    font:600 13.5px/1 system-ui,-apple-system,"PingFang SC",sans-serif;
+    letter-spacing:.20em;text-indent:.20em;
+    box-shadow:0 6px 24px rgba(255,80,160,.34);
+    transition:transform .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #nameGo:active{transform:translateY(1px) scale(.995);box-shadow:0 4px 16px rgba(255,80,160,.28);}
+
+  /* 入场时“Merry Christmas”这一行：真文字，不做粒子 */
+  /* 入场：名字与英文都是真文字，光粉落在它们周围再淡出 */
+  #introName{
+    position:fixed;left:0;right:0;
+    transform:translateY(-50%);
+    text-align:center;pointer-events:none;
+    font-family:Georgia,"Songti SC","STSong",serif;
+    letter-spacing:.08em;text-indent:.08em;
+    color:#fff0f8;
+    opacity:0;
+    z-index:30;
+    text-shadow:
+      0 0 20px rgba(255,130,195,.95),
+      0 0 52px rgba(255,60,150,.60),
+      0 0 110px rgba(255,30,130,.35);
+  }
+  #introEn{
+    position:fixed;left:0;right:0;
+    transform:translateY(-50%);
+    text-align:center;pointer-events:none;
+    font-family:Georgia,"Times New Roman","Songti SC",serif;
+    letter-spacing:.10em;text-indent:.10em;
+    color:#ffe8f5;
+    opacity:0;
+    z-index:30;
+    text-shadow:
+      0 0 18px rgba(255,120,190,.85),
+      0 0 48px rgba(255,60,150,.5),
+      0 0 100px rgba(255,30,130,.3);
+  }
   /* 音乐按钮 */
   #snd{
     position:fixed;right:18px;bottom:16px;
+    z-index:40;
     width:42px;height:42px;border-radius:50%;
     border:1px solid rgba(255,150,200,.28);
     background:rgba(255,120,180,.05);
@@ -112,9 +215,24 @@
 <canvas id="c"></canvas>
 <div id="cards"></div>
 <div class="vignette"></div>
-<div class="greet" id="greet">Merry Christmas</div>
-<div id="hint">点击画面任意处 · 开启音乐</div>
+<div class="greet-wrap">
+  <div class="greet" id="greet">Merry Christmas</div>
+  <div class="greet-name" id="greetName"></div>
+</div>
 <button id="snd" aria-label="音乐开关"><span>♪</span><i class="slash"></i></button>
+
+<div id="intro">
+  <div class="intro-box">
+    <div class="intro-kicker">MERRY CHRISTMAS</div>
+    <div class="intro-title">为 TA 点亮这棵树</div>
+    <div class="intro-tip">写上 TA 的名字</div>
+    <input id="nameInput" type="text" maxlength="12" placeholder="比如「小雨」" autocomplete="off" spellcheck="false" />
+    <button id="nameGo">点 亮</button>
+  </div>
+</div>
+
+<div id="introName"></div>
+<div id="introEn"></div>
 
 <script>
 (() => {
@@ -242,7 +360,7 @@ function spr(cIdx, x, y, size, alpha) {
 const P = { x: 0, y: 0, k: 1, vz: 0 };
 
 function updateCamera(dt, t) {
-  cam.yaw += dt * 0.145;                                          // 自动缓慢旋转
+  cam.yaw += dt * 0.145 * SEQ.spin;                               // 自动缓慢旋转（入场时暂停）
   const pitch = cam.pitch + Math.sin(t * 0.23) * 0.020;
   const cp = Math.cos(pitch), sp = Math.sin(pitch);
   const px = Math.sin(cam.yaw) * cp * cam.dist;
@@ -655,6 +773,7 @@ const ripples = [];
 let rippleTimer = 0.15;
 
 function updateRipples(dt) {
+  if (SEQ.revealY < 0.4) return;
   if (BEATCLK.active) {
     /* 有音乐时，涟漪按拍子往外推：每两拍一波 */
     if (BEATCLK.hit && BEATCLK.idx % 2 === 0) {
@@ -799,11 +918,13 @@ function updateBokeh(dt, t) {
 }
 
 function drawBokeh(t) {
+  const aA = SEQ.atmA;
+  if (aA <= 0.002) return;
   for (let i = 0; i < BOKEH_N; i++) {
     const b = bokehP[i];
     const ang = b.a + Math.sin(t * 0.06 + b.ph) * 0.055;
     if (!project(Math.cos(ang) * b.r, b.y, Math.sin(ang) * b.r)) continue;
-    spr(b.c, P.x, P.y, b.s * P.k, b.al * (0.65 + 0.35 * Math.sin(t * 0.7 + b.ph)));
+    spr(b.c, P.x, P.y, b.s * P.k, b.al * (0.65 + 0.35 * Math.sin(t * 0.7 + b.ph)) * aA);
   }
 }
 
@@ -1102,52 +1223,280 @@ function updateCards(t, dt) {
 }
 
 /* =========================================================
+   六·四、入场序列
+   弹窗碎成光粉 → 聚成「名字 + Merry Christmas」→ 收成一束光
+   → 移到树底 → 沿丝带盘旋上升（树、雪随之显现）→ 汇成爱心 → 弹窗出现
+   ========================================================= */
+const SEQ = {
+  on: false,
+  t0: 0,
+  name: '朋友',
+  pts: [],
+  rect: { x: 0, y: 0, w: 0, h: 0 },
+  center: { x: 0, y: 0 },
+  revealY: -99,
+  ribbonU: 0,
+  snowA: 0,
+  atmA: 0,
+  heartP: 0,
+  sceneOn: false,
+  cardsOn: false,
+  spin: 0
+};
+
+/* 时间轴（秒），从点「点亮」那一刻算起 */
+const T_DISS = 0.55, T_FORM = 0.95, T_HOLD = 0.95, T_GATH = 0.70;
+const T_MOVE = 0.55, T_ASC = 5.60, T_HEART = 1.15;
+const A1 = T_DISS;
+const A2 = A1 + T_FORM;
+const A3 = A2 + T_HOLD;
+const A4 = A3 + T_GATH;
+const A5 = A4 + T_MOVE;
+const A6 = A5 + T_ASC;
+const A7 = A6 + T_HEART;
+
+const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+const easeInCubic = (p) => p * p * p;
+const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+/* 名字与英文都用真文字；光粉只负责「散开 → 落到文字附近 → 收成一束」 */
+function buildIntroText(name) {
+  const meas = document.createElement('canvas').getContext('2d');
+  const nameSize = Math.round(clamp(W * 0.16, 34, 96));
+  const enSize = Math.round(Math.min(nameSize, W * 0.075));
+  const mx = W / 2;
+  const my = H * 0.44;
+
+  meas.font = '400 ' + nameSize + 'px Georgia, "Songti SC", "STSong", serif';
+  const tw = Math.max(60, meas.measureText(name).width);
+  const py = my + nameSize * 0.86 + enSize * 0.55;
+
+  const nameEl = document.getElementById('introName');
+  nameEl.textContent = name;
+  nameEl.style.fontSize = nameSize + 'px';
+  nameEl.style.top = my + 'px';
+  nameEl.style.opacity = '0';
+
+  const enEl = document.getElementById('introEn');
+  enEl.textContent = 'Merry Christmas';
+  enEl.style.fontSize = enSize + 'px';
+  enEl.style.top = py + 'px';
+  enEl.style.opacity = '0';
+
+  /* 光粉：从弹窗散出，然后绕着名字慢慢打转，最后被吸成一束 */
+  const r = SEQ.rect;
+  const N = IS_MOBILE ? 640 : 1150;
+  SEQ.pts = [];
+  for (let i = 0; i < N; i++) {
+    SEQ.pts.push({
+      ang: Math.random() * TAU,
+      rad: nameSize * 0.52 + Math.random() * (tw * 0.42 + 55),
+      spd: rnd(0.12, 0.45) * (Math.random() < 0.5 ? 1 : -1),
+      sx: r.x + Math.random() * r.w,
+      sy: r.y + Math.random() * r.h,
+      d: Math.random() * 0.35,
+      s: rnd(1.4, 3.4),
+      c: Math.random() < 0.45 ? 1 : (Math.random() < 0.75 ? 2 : 3),
+      ph: rnd(0, TAU)
+    });
+  }
+  SEQ.textC = { x: mx, y: my };
+  SEQ.center = { x: mx, y: (my + py) * 0.5 };
+}
+
+function drawIntroFX(t) {
+  const e = time - SEQ.t0;
+  const pts = SEQ.pts;
+
+  /* 文字：光粉落定后淡入；收束时先退场，让位给光束 */
+  const nameEl = document.getElementById('introName');
+  const enEl = document.getElementById('introEn');
+
+  let ta = e > A1 + T_FORM * 0.42 ? smoothstep(A1 + T_FORM * 0.42, A2, e) : 0;
+  if (e >= A3) ta *= 1 - clamp((e - A3) / (T_GATH * 0.7), 0, 1);
+  if (nameEl) {
+    nameEl.style.opacity = ta.toFixed(3);
+    nameEl.style.transform = 'translateY(-50%) scale(' + (1 + 0.07 * (1 - ta)).toFixed(3) + ')';
+  }
+
+  let ea = e > A2 - T_FORM * 0.30 ? smoothstep(A2 - T_FORM * 0.30, A2 + 0.18, e) : 0;
+  if (e >= A3) ea *= 1 - clamp((e - A3) / (T_GATH * 0.7), 0, 1);
+  if (enEl) enEl.style.opacity = ea.toFixed(3);
+
+  if (e < A4) {
+    const gather = e >= A3 ? easeInCubic(clamp((e - A3) / T_GATH, 0, 1)) : 0;
+
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      let x, y, a;
+
+      if (e < A1) {
+        /* 弹窗碎成光粉 */
+        const q = e / T_DISS;
+        x = p.sx + Math.sin(p.ph + q * 3) * 7 * q;
+        y = p.sy + Math.cos(p.ph * 1.7 + q * 3) * 7 * q;
+        a = q * 0.95;
+      } else {
+        /* 飞到名字外面的轨道上，围着字打转；越靠拢越暗，让文字浮出来 */
+        const A2r = p.ang + t * p.spd;
+        const ox = SEQ.textC.x + Math.cos(A2r) * p.rad;
+        const oy = SEQ.textC.y + Math.sin(A2r) * p.rad * 0.55;
+
+        const q = clamp((e - A1) / T_FORM, 0, 1);
+        const local = clamp((q - p.d) / ((1 - p.d) || 1), 0, 1);
+        const k = easeOutCubic(local);
+        x = lerp(p.sx, ox, k);
+        y = lerp(p.sy, oy, k);
+        a = 0.95 - 0.62 * local;
+        if (q >= 1) a = 0.20 + 0.10 * Math.sin(t * 2.4 + p.ph);
+        if (gather > 0) {
+          x = lerp(x, SEQ.center.x, gather);
+          y = lerp(y, SEQ.center.y, gather);
+          a = lerp(0.28, 1, gather);
+        }
+      }
+
+      if (a <= 0.01) continue;
+      spr(p.c, x, y, p.s * (1.25 - gather * 0.7), a);
+    }
+  }
+
+  if (e >= A4) drawBeam(t, e);
+}
+
+function drawBeam(t, e) {
+  let x, y, k;
+
+  if (e < A5) {
+    /* 从文字中心滑到树底 */
+    const q = smoothstep(0, 1, clamp((e - A4) / T_MOVE, 0, 1));
+    if (!project(ribbon[0].x, ribbon[0].y, ribbon[0].z)) return;
+    x = lerp(SEQ.center.x, P.x, q);
+    y = lerp(SEQ.center.y, P.y, q);
+    k = lerp(P.k * 1.2, P.k, q);
+  } else if (e < A6) {
+    /* 沿着丝带的轨迹爬升，带一条尾巴 */
+    const q = clamp((e - A5) / T_ASC, 0, 1);
+    const idx = Math.max(1, Math.floor(q * RIB_N));
+    for (let j = 1; j <= 26; j++) {
+      const ii = Math.max(0, idx - j * 4);
+      const rp = ribbon[ii];
+      if (!project(rp.x, rp.y, rp.z)) break;
+      const kk = 1 - j / 27;
+      spr(1, P.x, P.y, (0.05 + 0.11 * kk) * P.k, 0.75 * kk * kk);
+    }
+    const rp = ribbon[idx];
+    if (!project(rp.x, rp.y, rp.z)) return;
+    x = P.x; y = P.y; k = P.k;
+  } else {
+    return;   // 之后交给爱心
+  }
+
+  spr(0, x, y, 0.16 * k, 1);
+  spr(1, x, y, 0.42 * k, 0.62);
+  spr(2, x, y, 1.05 * k, 0.26);
+}
+
+function updateSeq() {
+  if (!SEQ.on) return;
+  const e = time - SEQ.t0;
+
+  if (e < A5) {
+    SEQ.spin = 0;
+  } else {
+    SEQ.spin = e < A6 ? 0.25 : 0.55;
+    SEQ.sceneOn = true;
+    const q = clamp((e - A5) / T_ASC, 0, 1);
+    SEQ.ribbonU = q;
+    const idx = Math.min(RIB_N, Math.floor(q * RIB_N));
+    SEQ.revealY = ribbon[idx].y;
+    SEQ.snowA = smoothstep(0.10, 0.70, q);
+    SEQ.atmA = SEQ.snowA;
+  }
+
+  if (e >= A6) {
+    SEQ.ribbonU = 1;
+    SEQ.revealY = TREE_H + 4;
+    SEQ.heartP = clamp((e - A6) / T_HEART, 0, 1);
+  }
+
+  if (e >= A7) {
+    SEQ.on = false;
+    SEQ.heartP = 1;
+    SEQ.cardsOn = true;
+    SEQ.spin = 1;
+    SEQ.snowA = 1;
+    SEQ.atmA = 1;
+    SEQ.revealY = 999;
+
+    document.getElementById('greet').classList.add('on');
+    const gn = document.getElementById('greetName');
+    gn.textContent = SEQ.name + '，圣诞快乐';
+    setTimeout(() => gn.classList.add('on'), 900);
+  }
+}
+
+/* =========================================================
    绘制
    ========================================================= */
 function drawStars(t) {
+  const aA = SEQ.atmA;
+  if (aA <= 0.002) return;
   for (let i = 0; i < starP.length; i++) {
     const p = starP[i];
     if (!project(p.x, p.y, p.z)) continue;
-    spr(p.c, P.x, P.y, p.s * P.k, p.a * (0.55 + 0.45 * Math.sin(t * p.tw + p.ph)) * 0.75);
+    spr(p.c, P.x, P.y, p.s * P.k, p.a * (0.55 + 0.45 * Math.sin(t * p.tw + p.ph)) * 0.75 * aA);
   }
 }
 
 function drawFloorGlow(t) {
+  const gA = clamp(SEQ.revealY / 1.2, 0, 1);
+  if (gA <= 0.002) return;
   if (!project(0, 0.02, 0)) return;
   const pulse = 0.9 + 0.1 * Math.sin(t * 1.1);
-  spr(4, P.x, P.y, 3.6 * P.k, 0.052 * pulse);
-  spr(3, P.x, P.y, 1.6 * P.k, 0.095 * pulse);
+  spr(4, P.x, P.y, 3.6 * P.k, 0.052 * pulse * gA);
+  spr(3, P.x, P.y, 1.6 * P.k, 0.095 * pulse * gA);
 }
 
 function drawTree(t) {
+  const rev = SEQ.revealY;
+  if (rev < -50) return;
+
   /* 地面倒影：只取靠近底部的粒子 */
   for (let i = 0; i < treeP.length; i++) {
     const p = treeP[i];
     if (p.y > 5.0) continue;
+    const vis = clamp((rev - p.y) / 0.9, 0, 1);
+    if (vis <= 0) continue;
     if (!project(p.x, -p.y * 0.60, p.z)) continue;
     const fade = 1 - p.y / 5.0;
-    spr(p.c, P.x, P.y, p.s * P.k * 1.45, p.a * 0.105 * fade * fog(P.vz));
+    spr(p.c, P.x, P.y, p.s * P.k * 1.45, p.a * 0.105 * fade * vis * fog(P.vz));
   }
 
   /* 树体 */
   for (let i = 0; i < treeP.length; i++) {
     const p = treeP[i];
+    const vis = clamp((rev - p.y) / 0.9, 0, 1);
+    if (vis <= 0) continue;
     if (!project(p.x, p.y, p.z)) continue;
     const twk = 0.74 + p.twa * Math.sin(t * p.tw + p.ph);
-    spr(p.c, P.x, P.y, p.s * P.k * 0.95, p.a * 1.24 * twk * fog(P.vz));
+    spr(p.c, P.x, P.y, p.s * P.k * 0.95, p.a * 1.24 * twk * vis * fog(P.vz));
   }
 }
 
 function drawRibbon(t) {
+  const ribEnd = Math.floor(clamp(SEQ.ribbonU, 0, 1) * RIB_N);
+  if (ribEnd < 3) return;
+
   ctx.globalAlpha = 1;
-  for (let i = 0; i <= RIB_N; i++) {
+  for (let i = 0; i <= ribEnd; i++) {
     const p = ribbon[i];
     if (!project(p.x, p.y, p.z)) return;
     ribScr[i * 3] = P.x;
     ribScr[i * 3 + 1] = P.y;
     ribScr[i * 3 + 2] = P.k;
   }
-  for (let i = 0; i <= RIB_N; i++) {
+  for (let i = 0; i <= ribEnd; i++) {
     const i0 = Math.max(0, i - 1), i1 = Math.min(RIB_N, i + 1);
     const tx = ribScr[i1 * 3] - ribScr[i0 * 3];
     const ty = ribScr[i1 * 3 + 1] - ribScr[i0 * 3 + 1];
@@ -1160,7 +1509,8 @@ function drawRibbon(t) {
   const sy = Math.sin(cam.yaw), cyw = Math.cos(cam.yaw);
   const CH = 72, step = (RIB_N + 1) / CH;
   for (let c = 0; c < CH; c++) {
-    const i0 = Math.round(c * step), i1 = Math.min(RIB_N, Math.round((c + 1) * step));
+    const i0 = Math.round(c * step);
+    const i1 = Math.min(ribEnd, Math.round((c + 1) * step));
     if (i1 <= i0) continue;
 
     let fs = 0;
@@ -1198,6 +1548,7 @@ function drawRibbon(t) {
   for (let i = 0; i < ribSpark.length; i++) {
     const sp = ribSpark[i];
     const idx = Math.round(sp.u * RIB_N);
+    if (idx > ribEnd) continue;
     const k = ribScr[idx * 3 + 2];
     const front = clamp(ribbon[idx].ca * sy + ribbon[idx].sa * cyw + 0.35, 0, 1);
     const pulse = Math.pow(Math.max(0, Math.sin(t * sp.sp + sp.ph)), 6);
@@ -1211,6 +1562,9 @@ function heartScale(t) {
 }
 
 function drawHeart(t) {
+  const hp = SEQ.heartP;
+  if (hp <= 0.001) return;
+
   const s = heartScale(t);
   const pulse = s / HEART_SCALE;
 
@@ -1218,22 +1572,36 @@ function drawHeart(t) {
   const yaw = cam.yaw + 0.55 * Math.sin(t * 0.13);
   const ca = Math.cos(yaw), sa = Math.sin(yaw);
 
-  if (project(0, HEART_Y, 0)) {
-
-  }
+  const assembling = hp < 0.999;
 
   for (let i = 0; i < heartPts.length; i++) {
     const p = heartPts[i];
     const px = p.x * s, pz = p.y * s;         // p.y 是厚度方向
-    const wx = px * ca + pz * sa;
-    const wz = -px * sa + pz * ca;
-    if (!project(wx, HEART_Y + p.z * s, wz)) continue;
+    let wx = px * ca + pz * sa;
+    let wy = HEART_Y + p.z * s;
+    let wz = -px * sa + pz * ca;
+    let vis = 1;
+
+    if (assembling) {
+      /* 从树顶那束光里飞出来，逐颗点亮成心 */
+      const dly = ((i * 37) % 101) / 101 * 0.55;
+      const local = clamp((hp - dly) / (1 - dly), 0, 1);
+      if (local <= 0) continue;
+      const ep = 1 - Math.pow(1 - local, 3);
+      wx = lerp(0, wx, ep);
+      wy = lerp(TREE_H, wy, ep);
+      wz = lerp(0, wz, ep);
+      vis = local;
+    }
+
+    if (!project(wx, wy, wz)) continue;
     const twk = 0.82 + p.twa * Math.sin(t * p.tw + p.ph);
-    spr(p.c, P.x, P.y, p.s * P.k, p.a * twk * pulse * fog(P.vz));
+    spr(p.c, P.x, P.y, p.s * P.k, p.a * twk * pulse * vis * fog(P.vz));
   }
 }
 
 function drawStream(t) {
+  if (SEQ.heartP < 0.55) return;
   const s = heartScale(t);
   const by = HEART_Y + HEART_BOT * s;
   const ay = TREE_H - 0.02;
@@ -1265,10 +1633,12 @@ function drawStream(t) {
 }
 
 function drawSnow(t) {
+  const sA = SEQ.snowA;
+  if (sA <= 0.002) return;
   for (let i = 0; i < SNOW_N; i++) {
     const p = snowP[i];
     if (!project(p.x, p.y, p.z)) continue;
-    spr(p.c, P.x, P.y, p.s * P.k, p.a * (0.62 + 0.38 * Math.sin(t * 1.3 + p.ph)) * fog(P.vz) * 0.9);
+    spr(p.c, P.x, P.y, p.s * P.k, p.a * (0.62 + 0.38 * Math.sin(t * 1.3 + p.ph)) * fog(P.vz) * 0.9 * sA);
   }
 }
 
@@ -1306,34 +1676,43 @@ function render(dt, t) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = 1;
-  ctx.fillStyle = bgGrad;
+
+  /* 入场前半段（光粉→文字→光束）只有纯黑背景，场景整体藏起来 */
+  const introOnly = SEQ.on && !SEQ.sceneOn;
+  ctx.fillStyle = introOnly ? '#000' : bgGrad;
   ctx.fillRect(0, 0, W, H);
 
   ctx.globalCompositeOperation = 'lighter';
 
-  drawStars(t);
-  updateRipples(dt);
-  drawRipples(t);
-  drawFloorGlow(t);
-  drawTree(t);
-  drawRibbon(t);
-  drawStream(t);
-  drawHeart(t);
-  updateSnow(dt, t);
-  drawSnow(t);
-  updateBokeh(dt, t);
-  drawBokeh(t);
+  if (!introOnly) {
+    drawStars(t);
+    updateRipples(dt);
+    drawRipples(t);
+    drawFloorGlow(t);
+    drawTree(t);
+    drawRibbon(t);
+    drawStream(t);
+    drawHeart(t);
+    updateSnow(dt, t);
+    drawSnow(t);
+    updateBokeh(dt, t);
+    drawBokeh(t);
+  }
+
+  if (SEQ.on) drawIntroFX(t);
 
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
   bloom();
-  updateCards(t, dt);
+
+  if (SEQ.cardsOn) updateCards(t, dt);
 }
 
 function frame(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
   lastT = now;
   time += dt;
+  updateSeq();
   updateCamera(dt, time);
   updateBeat();
   render(dt, time);
@@ -1372,8 +1751,6 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 requestAnimationFrame((t) => { lastT = t; frame(t); });
-
-setTimeout(() => document.getElementById('greet').classList.add('on'), 260);
 
 /* =========================================================
    七、音乐：Web Audio 合成钢琴，《Jingle Bells》（1857，公版颂曲）
@@ -1519,7 +1896,7 @@ function scheduleLoop() {
    八、播放：优先用随附的 jingle-bells.mp3；
    读不到（文件被移动/浏览器拦截）就回退到上面合成的钢琴版
    ========================================================= */
-const TRACK = { el: null, using: false, muted: false, vol: 0.62, fade: null, broken: false };
+const TRACK = { el: null, using: false, starting: false, muted: false, vol: 0.62, fade: null, broken: false };
 
 function ensureTrack() {
   if (!TRACK.el) {
@@ -1547,37 +1924,43 @@ function fadeTrack(to, ms) {
 
 function musicOnUI() {
   document.getElementById('snd').classList.add('playing');
-  document.getElementById('hint').classList.add('hide');
 }
 
 /* 合成钢琴版（保底） */
+function ensureCtx() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!SND.ctx) {
+    const ac = new AC();
+    SND.ctx = ac;
+    const master = ac.createGain();
+    master.gain.value = 0;
+    master.connect(ac.destination);
+    SND.master = master;
+    const conv = ac.createConvolver();
+    conv.buffer = makeImpulse(ac, 2.8, 2.4);
+    const wet = ac.createGain();
+    wet.gain.value = 0.34;
+    conv.connect(wet); wet.connect(master);
+    SND.conv = conv;
+  }
+  /* 必须在“用户手势”里调用：iOS 上在异步回调里 resume 是无效的 */
+  if (SND.ctx.state === 'suspended') SND.ctx.resume();
+  return SND.ctx;
+}
+
 function startSynth() {
   if (SND.playing) return;
   try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!SND.ctx) {
-      const ac = new AC();
-      SND.ctx = ac;
-      const master = ac.createGain();
-      master.gain.value = 0;
-      master.connect(ac.destination);
-      SND.master = master;
-      const conv = ac.createConvolver();
-      conv.buffer = makeImpulse(ac, 2.8, 2.4);
-      const wet = ac.createGain();
-      wet.gain.value = 0.34;
-      conv.connect(wet); wet.connect(master);
-      SND.conv = conv;
-    }
-    if (SND.ctx.state === 'suspended') SND.ctx.resume();
+    const ac = ensureCtx();
+    if (!ac) return;
     SND.playing = true;
-    SND.base = SND.ctx.currentTime + 0.35;
+    SND.base = ac.currentTime + 0.35;
     evIdx = 0;
     loopOff = 0;
-    SND.master.gain.cancelScheduledValues(SND.ctx.currentTime);
-    SND.master.gain.setValueAtTime(0.0001, SND.ctx.currentTime);
-    SND.master.gain.linearRampToValueAtTime(0.40, SND.ctx.currentTime + 2.6);
+    SND.master.gain.cancelScheduledValues(ac.currentTime);
+    SND.master.gain.setValueAtTime(0.0001, ac.currentTime);
+    SND.master.gain.linearRampToValueAtTime(0.40, ac.currentTime + 2.6);
     scheduleLoop();
     SND.timer = setInterval(scheduleLoop, 250);
     musicOnUI();
@@ -1585,27 +1968,38 @@ function startSynth() {
 }
 
 function startMusic() {
-  if (TRACK.using || SND.playing) return;
+  if (TRACK.using || SND.playing || TRACK.starting) return;
   if (TRACK.broken) { startSynth(); return; }
 
-  const el = ensureTrack();
-  let p;
-  try { p = el.play(); } catch (e) { startSynth(); return; }
+  /* 先把音频环境在手势里解锁，避免保底方案复活时上下文是挂起的 */
+  ensureCtx();
 
-  if (p && typeof p.then === 'function') {
-    p.then(() => {
-      TRACK.using = true;
-      fadeTrack(TRACK.muted ? 0 : TRACK.vol, 1600);
-      musicOnUI();
-    }).catch(() => {
+  const el = ensureTrack();
+  TRACK.starting = true;
+  if (el.readyState === 0) { try { el.load(); } catch (e) {} }
+
+  let p = null;
+  try { p = el.play(); } catch (e) { p = null; }
+
+  if (!p || typeof p.then !== 'function') {
+    TRACK.starting = false;
+    if (el.error) { TRACK.broken = true; startSynth(); }
+    return;
+  }
+
+  p.then(() => {
+    TRACK.starting = false;
+    TRACK.using = true;
+    fadeTrack(TRACK.muted ? 0 : TRACK.vol, 1600);
+    musicOnUI();
+  }).catch((err) => {
+    TRACK.starting = false;
+    /* 只有“文件真的读不到”才永久降级；被拦截/被中断就留着等下一次点击重试 */
+    if (el.error || (err && err.name === 'NotSupportedError')) {
       TRACK.broken = true;
       startSynth();
-    });
-  } else {
-    TRACK.using = true;
-    fadeTrack(TRACK.vol, 1600);
-    musicOnUI();
-  }
+    }
+  });
 }
 
 function toggleMute() {
@@ -1630,8 +2024,65 @@ function toggleMute() {
 
 document.getElementById('snd').addEventListener('click', (e) => { e.stopPropagation(); toggleMute(); });
 
-window.addEventListener('pointerdown', () => { startMusic(); }, { once: true });
-window.addEventListener('keydown', () => { startMusic(); }, { once: true });
+/* 任意位置点一下就能开音乐；失败不消耗监听器，下一次点击继续重试 */
+let gestureDone = false;
+function gestureStart() {
+  if (gestureDone) return;
+  /* 取名弹窗还开着的时候先不启动音乐，等点「点亮」再开始 */
+  if (!SEQ.on && !SEQ.cardsOn && !SEQ.sceneOn) return;
+  startMusic();
+  if (TRACK.using || SND.playing) gestureDone = true;
+}
+['pointerdown', 'touchstart', 'click', 'keydown'].forEach((ev) => {
+  window.addEventListener(ev, gestureStart, { capture: true, passive: true });
+});
+
+/* ---------------- 入场：取名 → 启动序列 ---------------- */
+const nameInput = document.getElementById('nameInput');
+const nameGo = document.getElementById('nameGo');
+
+function beginIntro() {
+  if (SEQ.on || SEQ.cardsOn) return;              // 防重复触发
+
+  const raw = (nameInput.value || '').trim();
+  SEQ.name = raw.slice(0, 12) || '朋友';
+
+  const box = document.querySelector('.intro-box');
+  const r = box.getBoundingClientRect();
+  SEQ.rect = {
+    x: r.left, y: r.top,
+    w: Math.max(60, r.width),
+    h: Math.max(60, r.height)
+  };
+
+  buildIntroText(SEQ.name);
+
+  const ov = document.getElementById('intro');
+  ov.classList.add('gone');
+  setTimeout(() => { ov.style.display = 'none'; }, 500);
+
+  SEQ.on = true;
+  SEQ.t0 = time;
+
+  /* 第一扇窗改成专门给 TA 的 */
+  if (CARDS.length) {
+    const b = CARDS[0].el.querySelector('b');
+    const i = CARDS[0].el.querySelector('i');
+    if (b) b.textContent = 'TO ' + SEQ.name;
+    if (i) i.textContent = '圣诞快乐，' + SEQ.name;
+  }
+
+  startMusic();                                   // 在手势里启动音乐
+  try { nameInput.blur(); } catch (e) {}
+}
+
+nameGo.addEventListener('click', (e) => { e.stopPropagation(); beginIntro(); });
+nameInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); beginIntro(); }
+});
+
+/* 打开就聚焦输入框（桌面端），手机端不自动弹键盘 */
+if (!IS_MOBILE) setTimeout(() => { try { nameInput.focus(); } catch (e) {} }, 400);
 
 })();
 </script>
